@@ -1,6 +1,6 @@
 import json
 from config import DATA_FILE
-from services.billing_service import calculate_fee_again
+from services.billing_service import calculate_fee
 from utils.time_utils import same_slot
 
 def load_data():
@@ -31,7 +31,7 @@ def doctor_schedule(data, doctor_name):
     result = []
     for appointment in data["appointments"]:
         if appointment["doctor"] == doctor_name:
-            fee = calculate_fee_again(appointment)
+            fee = calculate_fee(appointment)
             result.append({
                 "patient": appointment["patient"],
                 "time": appointment["time"],
@@ -46,7 +46,7 @@ def room_schedule(data, room_name):
     result = []
     for appointment in data["appointments"]:
         if appointment["room"] == room_name:
-            fee = calculate_fee_again(appointment)
+            fee = calculate_fee(appointment)
             result.append({
                 "patient": appointment["patient"],
                 "doctor": appointment["doctor"],
