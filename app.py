@@ -42,11 +42,15 @@ def main():
         if op == "1":
             print_all()
         elif op == "2":
-            add_walk_in("Julia", "Cardio", "urgent")
-            print("Walk-in added")
+            patient = input("Nome do paciente: ")
+            doctor = input("Medico (Cardio/Ortho/Pediatrics): ")
+            priority = input("Prioridade (normal/urgent/emergency): ")
+            add_walk_in(patient, doctor, priority)
+            print("Walk-in adicionado")
         elif op == "3":
-            cancel_appointment(2)
-            print("Appointment cancelled")
+            apt_id = int(input("ID do agendamento para cancelar: "))
+            cancel_appointment(apt_id)
+            print("Agendamento cancelado")
         elif op == "4":
             print("CARDIO SCHEDULE:", doctor_schedule(load_data(), "Cardio"))
         elif op == "5":
