@@ -1,4 +1,7 @@
-DATA_FILE = "data/appointments.json"
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_FILE = os.path.join(BASE_DIR, "data", "appointments.json")
 
 BASE_FEE = 100
 CARDIO_FEE = 200
