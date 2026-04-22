@@ -14,17 +14,15 @@ def save_data(data):
 def find_conflicts(data):
     conflicts = []
     appointments = data["appointments"]
-
     for i in range(len(appointments)):
-        for j in range(len(appointments)):
-            if i != j:
-                same_doctor = appointments[i]["doctor"] == appointments[j]["doctor"]
-                same_time_value = same_slot(appointments[i]["time"], appointments[j]["time"])
-                same_room = appointments[i]["room"] == appointments[j]["room"]
-                if same_doctor and same_time_value:
-                    conflicts.append((appointments[i]["id"], appointments[j]["id"], "doctor"))
-                if same_room and same_time_value:
-                    conflicts.append((appointments[i]["id"], appointments[j]["id"], "room"))
+        for j in range(i + 1, len(appointments)):
+            same_doctor = appointments[i]["doctor"] == appointments[j]["doctor"]
+            same_time_value = same_slot(appointments[i]["time"], appointments[j]["time"])
+            same_room = appointments[i]["room"] == appointments[j]["room"]
+            if same_doctor and same_time_value:
+                conflicts.append((appointments[i]["id"], appointments[j]["id"], "doctor"))
+            if same_room and same_time_value:
+                conflicts.append((appointments[i]["id"], appointments[j]["id"], "room"))
     return conflicts
 
 def doctor_schedule(data, doctor_name):
