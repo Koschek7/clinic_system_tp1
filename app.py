@@ -7,7 +7,7 @@ from services.schedule_service import (
     cancel_appointment,
 )
 from services.billing_service import calculate_fee
-from utils.formatter import format_fee, priority_color, priority_color_again
+from utils.formatter import format_fee, priority_color
 
 def print_all():
     data = load_data()
@@ -16,7 +16,6 @@ def print_all():
     for appointment in data["appointments"]:
         fee = calculate_fee(appointment)
         color = priority_color(appointment["priority"])
-        color2 = priority_color_again(appointment["priority"])
         total_fees = total_fees + fee
 
         print("Patient:", appointment["patient"])
@@ -25,7 +24,6 @@ def print_all():
         print("Room:", appointment["room"])
         print("Fee:", format_fee(fee))
         print("Color:", color)
-        print("Color 2:", color2)
         print("Status:", appointment["status"])
         print("----------------")
     print("TOTAL FEES:", format_fee(total_fees))

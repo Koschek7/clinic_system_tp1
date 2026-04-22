@@ -8,9 +8,3 @@ def priority_color(priority):
         return "red"
     return "green"
 
-def priority_color_again(priority):
-    if priority == "urgent":
-        return "yellow"
-    if priority == "emergency":
-        return "red"
-    return "green"
